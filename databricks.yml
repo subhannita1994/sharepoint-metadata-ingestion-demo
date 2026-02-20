@@ -1,0 +1,16 @@
+bundle:
+  name: sharepoint-governance-demo
+
+include:
+  - resources/*.yml
+
+workspace:
+  host: https://e2-demo-field-eng.cloud.databricks.com
+  profile: subhannita.sarcar.arc
+
+targets:
+  dev:
+    mode: development
+    default: true
+  prod:
+    mode: production

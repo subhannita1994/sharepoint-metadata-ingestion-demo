@@ -1,0 +1,18 @@
+resources:
+  jobs:
+    sharepoint_governance_pipeline:
+      name: sharepoint_governance_pipeline
+      parameters:
+        - name: catalog
+          default: sharepoint_governance
+        - name: bronze_schema
+          default: bronze
+        - name: silver_schema
+          default: silver
+        - name: secret_scope
+          default: sp-demo
+      tasks:
+        - task_key: run_governance_notebook
+          notebook_task:
+            notebook_path: ../notebooks/sharepoint_governance.py
+            source: WORKSPACE
